@@ -15,9 +15,11 @@ services:
           && rm -rf /var/lib/apt/lists/*
         COPY vrt/fonts.conf /etc/fonts/conf.d/99-noto-vrt.conf
 
-        RUN npm install --global pnpm@12
+        COPY package.json ./
+        RUN npm install --global "$(node --input-type=module -e \
+          'import pkg from "./package.json" with { type: "json" }; console.log(pkg.packageManager)')"
 
-        COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+        COPY pnpm-lock.yaml pnpm-workspace.yaml ./
         RUN pnpm install --frozen-lockfile
 
         COPY astro.config.ts tsconfig.json playwright.config.ts ./
