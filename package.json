@@ -23,7 +23,7 @@
     "@astrojs/sitemap": "3.7.6",
     "astro": "7.4.13",
     "microcms-js-sdk": "^3.6.0",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
