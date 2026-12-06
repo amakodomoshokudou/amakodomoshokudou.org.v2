@@ -29,9 +29,9 @@
     "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "2.6.8",
     "@playwright/test": "1.65.1",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "markuplint": "^5.6.1",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
   },
   "packageManager": "pnpm@12.8.2"
 }
