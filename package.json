@@ -20,8 +20,8 @@
     "vrt:update": "docker compose run --build --rm vrt-update"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.7",
-    "astro": "7.4.14",
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.1",
     "microcms-js-sdk": "^3.6.0",
     "sharp": "^0.35.6"
   },
