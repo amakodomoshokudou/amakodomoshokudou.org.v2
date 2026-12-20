@@ -27,10 +27,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@playwright/test": "1.65.2",
     "@types/node": "^26.6.6",
-    "markuplint": "^5.8.0",
+    "markuplint": "^5.9.0",
     "typescript": "^6.0.3"
   },
   "packageManager": "pnpm@12.26.0"
