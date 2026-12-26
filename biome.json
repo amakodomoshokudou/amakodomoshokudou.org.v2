@@ -1,4 +1,5 @@
 {
+  "plugins": ["./biome/css.grit"],
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "vcs": {
     "enabled": true,
@@ -16,7 +17,13 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "recommended"
+      "preset": "recommended",
+      "nursery": {
+        "useLogicalProperties": "error"
+      },
+      "suspicious": {
+        "noDuplicateSelectors": "error"
+      }
     }
   },
   "markdown": {
@@ -47,6 +54,7 @@
     }
   },
   "overrides": [
+    { "includes": ["src/shared/global.css"], "plugins": ["./biome/global.grit"] },
     {
       "includes": ["src/**"],
       "linter": {
@@ -61,6 +69,10 @@
           }
         }
       }
+    },
+    {
+      "includes": ["src/**/*.astro"],
+      "plugins": ["./biome/scoped.grit"]
     }
   ],
   "assist": {
