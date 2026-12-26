@@ -1,0 +1,32 @@
+language css
+
+or {
+  CssQualifiedRule(prelude=$selector) where {
+    not $selector <: r"[.][a-z][a-z0-9]*(?:_[a-z0-9]+)*",
+    register_diagnostic(span=$selector, message="コンポーネントのセレクタは .block_element 形式にし、状態や疑似要素は & でネストしてください。")
+  },
+  CssNestedQualifiedRule(prelude=$nested) where {
+    not $nested <: r"(?s)&.*",
+    register_diagnostic(span=$nested, message="ネストしたセレクタは & から始めてください。")
+  },
+  CssNestedQualifiedRule(prelude=$bare) where {
+    $bare <: r"&",
+    register_diagnostic(span=$bare, message="宣言は at-rule 内に直接書いてください。")
+  },
+  CssPseudoClassSelector() as $focus where {
+    $focus <: r":focus(?:-visible|-within)?",
+    register_diagnostic(span=$focus, message="フォーカスは global.css で定義します。")
+  },
+  CssPseudoClassSelector() as $hover where {
+    $hover <: r":hover",
+    not $hover <: within ( CssMediaAtRule() as $media where {
+      $media <: r"(?s)media\s*\(\s*any-hover\s*:\s*hover\s*\)\s*\{.*"
+    }),
+    register_diagnostic(span=$hover, message="hover は @media (any-hover: hover) 内に書いてください。")
+  },
+  CssMediaAtRule() as $dark where {
+    $dark <: r"(?s)media[^{]*prefers-color-scheme\s*:\s*dark.*",
+    not $dark <: within CssQualifiedRule(),
+    register_diagnostic(span=$dark, message="ダークモードはクラス内にネストしてください。")
+  }
+}

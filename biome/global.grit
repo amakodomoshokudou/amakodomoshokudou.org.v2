@@ -1,0 +1,22 @@
+language css
+
+or {
+  CssLayerAtRule() as $layer where {
+    not $layer <: r"(?s)layer\s+(?:reset\s*,\s*base\s*,\s*util\s*;?|(?:base|util)\s*\{.*)",
+    register_diagnostic(span=$layer, message="レイヤーは @layer reset, base, util; の順で宣言してください。")
+  },
+  CssImportAtRule() as $import where {
+    not $import <: r"import\s+.[.]/reset[.]css.\s+layer\(reset\);?",
+    register_diagnostic(span=$import, message="reset.css を layer(reset) で読み込んでください。")
+  },
+  CssQualifiedRule(prelude=$base) as $rule where {
+    $base <: r":(?:root|focus)",
+    not $rule <: within ( CssLayerAtRule() as $parent where { $parent <: r"(?s)layer\s+base\s*\{.*" }),
+    register_diagnostic(span=$base, message=":root と :focus は @layer base に置いてください。")
+  },
+  CssQualifiedRule(prelude=$util) as $classRule where {
+    $util <: r"[.](?:prose|sr-only)",
+    not $classRule <: within ( CssLayerAtRule() as $utilLayer where { $utilLayer <: r"(?s)layer\s+util\s*\{.*" }),
+    register_diagnostic(span=$util, message=".prose と .sr-only は @layer util に置いてください。")
+  }
+}

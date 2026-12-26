@@ -1,0 +1,36 @@
+language css
+
+or {
+  CssRegularDimension() as $size where {
+    $size <: r"(?i).*svh",
+    register_diagnostic(span=$size, message="svh は svb に変更してください。")
+  },
+  CssDeclarationWithSemicolon() as $overflow where {
+    $overflow <: contains `overflow-block: $value`,
+    not $overflow <: after ( CssDeclarationWithSemicolon() as $prev where { $prev <: contains `overflow-y: $value` }),
+    register_diagnostic(span=$overflow, message="overflow-block の直前に同じ値の overflow-y が必要です。")
+  },
+  CssRegularDimension() as $width where {
+    $width <: within ( CssMediaFeatureInParens() as $feature where {
+      $feature <: r"(?s).*\b(?:width|inline-size)\b.*"
+    }),
+    not $width <: r"(?:40|48|64|80|96)rem",
+    register_diagnostic(span=$width, message="@media の幅は 40 / 48 / 64 / 80 / 96rem を使ってください。")
+  },
+  CssRegularDimension() as $containerWidth where {
+    $containerWidth <: within CssContainerAtRule(),
+    $containerWidth <: within ( or {
+      CssQueryFeatureRange(),
+      CssQueryFeaturePlain()
+    } as $condition where { $condition <: r"(?s).*\b(?:width|inline-size)\b.*" }),
+    not $containerWidth <: r"(?:22[.]25|40)rem",
+    register_diagnostic(span=$containerWidth, message="@container の幅は 22.25rem または 40rem を使ってください。")
+  },
+  or {
+    CssMediaAtRule(),
+    CssContainerAtRule()
+  } as $query where {
+    $query <: r"(?s)[^{]*var\s*\(.*",
+    register_diagnostic(span=$query, message="クエリ内では var() を使えません。")
+  }
+}
